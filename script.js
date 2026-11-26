@@ -1,4 +1,14 @@
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+
+// ---------- اللغة ----------
+// الاختيار بيتحدد في <head> (رابط ?lang= ← آخر اختيار ← لغة المتصفح)
+const LANG = document.documentElement.lang === "en" ? "en" : "ar", AR = LANG === "ar";
+const C = { ...SHARED, ...TEXT[LANG] };
+C.dl = Object.fromEntries(Object.entries(SHARED.dl).map(([o, d]) => [o, { ...d, label: C.labels[o] }]));
+const U = C.ui, M = C.app.m;
+document.title = C.meta.title;
+$('meta[name="description"]').content = C.meta.desc;
+
 const L = C.links, D = C.dl, sleep = ms => new Promise(r => setTimeout(r, ms));
 const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const has = u => u && u !== "#";
@@ -44,7 +54,25 @@ mb.onclick = () => {
 };
 nav.onclick = e => { if (e.target.closest("a")) closeMenu(); };
 addEventListener("keydown", e => { if (e.key === "Escape") closeMenu(); });
-$("#navdl").innerHTML = `${ME ? osIco(ME, 15) : li("download", 16)} <span>حمّل</span>`;
+$("#navdl").innerHTML = `${ME ? osIco(ME, 15) : li("download", 16)} <span>${U.download}</span>`;
+
+// زرار اللغة + نصوص الهيدر الثابتة
+const lb = $("#lang");
+lb.textContent = U.lang; lb.setAttribute("aria-label", U.langAria); lb.lang = AR ? "en" : "ar";
+lb.onclick = () => {
+  const next = AR ? "en" : "ar", u = new URL(location.href);
+  try { localStorage.setItem("lang", next); } catch (e) {}
+  u.searchParams.set("lang", next);
+  const onA = $("#nav a.on"); u.hash = onA ? onA.getAttribute("href") : ""; // يفضل في نفس القسم
+  location.href = u.href;
+};
+$(".skip").textContent = U.skip;
+$(".brand").setAttribute("aria-label", U.home);
+$(".brand .logo.l").alt = U.logoAlt;
+nav.setAttribute("aria-label", U.navLabel);
+tb.setAttribute("aria-label", U.theme);
+mb.setAttribute("aria-label", U.menu);
+$("#stats").setAttribute("aria-label", U.stats);
 
 // نقطة القسم الحالي في القائمة
 const navIO = new IntersectionObserver(es => es.forEach(e => {
@@ -99,7 +127,7 @@ async function shareLink(b) {
 $("#top").innerHTML = `<a class="badge" href="#download"><i></i>${C.hero.badge} ${li("arrow", 14)}</a>
   <h1>${C.hero.title}</h1><p class="sub">${C.hero.sub}</p>
   <div class="stage" aria-hidden="true">
-    <div class="stage-top"><span class="dots"><i></i><i></i><i></i></span><span class="dir" id="dir" dir="ltr">EN → ع</span></div>
+    <div class="stage-top"><span class="dots"><i></i><i></i><i></i></span><span class="dir" id="dir" dir="ltr">${U.toAr}</span></div>
     <div class="typed"><span id="ty"></span><span class="caret"></span></div>
     ${kbd(KEYS, "big")}
   </div>
@@ -111,14 +139,14 @@ $("#stats").innerHTML = C.stats.map((s, i) => `<div class="stat rv" style="--d:$
 
 // ---------- المشكلة ----------
 const rv = (h, d = 0, cls = "") => `<div class="rv ${cls}" style="--d:${d}s">${h}</div>`;
-$("#problem").innerHTML = `<div class="center">${rv(`<span class="eyebrow">المشكلة</span><h2>${C.problem.title}</h2><p class="lead">${C.problem.text}</p>`)}
+$("#problem").innerHTML = `<div class="center">${rv(`<span class="eyebrow">${U.eyebrow.problem}</span><h2>${C.problem.title}</h2><p class="lead">${C.problem.text}</p>`)}
   <div class="noise">${C.problem.noise.map((n, i) => `<span style="--r:${i % 2 ? 3 : -3}deg;--x:${[-14, 10, -6, 16, -12, 8][i % 6]}px;--y:${[0, 14, -8, 6, 16, -4][i % 6]}px;animation-delay:-${i * .6}s">${n}</span>`).join("")}</div></div>`;
 
 // ---------- الخطوات + الزرار التفاعلي ----------
 const [howGood] = convert(C.how.bad);
-$("#how").innerHTML = `<div class="center">${rv(`<span class="eyebrow">الحل</span><h2>${C.how.title}</h2><p class="lead">${C.how.text}</p>`)}</div>
+$("#how").innerHTML = `<div class="center">${rv(`<span class="eyebrow">${U.eyebrow.how}</span><h2>${C.how.title}</h2><p class="lead">${C.how.text}</p>`)}</div>
   <ol class="steps">${C.how.steps.map((s, i) => `<li class="rv" style="--d:${i * .12}s"><span class="num">${i + 1}</span><h3>${s[0]}</h3><p>${s[1]}</p></li>`).join("")}</ol>
-  ${rv(`<div class="fix"><div class="line" id="fl" dir="ltr">${C.how.bad}</div>
+  ${rv(`<div class="fix"><div class="line" id="fl" dir="${isAr(C.how.bad) ? "rtl" : "ltr"}">${C.how.bad}</div>
     <button class="keys" id="fk" aria-label="${C.how.tryIt}">${kbd(KEYS, "big")}</button><p class="hint">${C.how.tryIt}</p></div>`)}`;
 let fixed = false;
 const fl = $("#fl"), fk = $("#fk");
@@ -126,8 +154,8 @@ fk.onclick = async () => {
   if (fk.dataset.busy) return; fk.dataset.busy = 1;
   await pressKeys(fk);
   fl.classList.add("sw"); await sleep(200);
-  fixed = !fixed; fl.dir = fixed ? "rtl" : "ltr";
-  fl.innerHTML = morph(fixed ? howGood : C.how.bad); fl.classList.remove("sw");
+  fixed = !fixed; const t = fixed ? howGood : C.how.bad; fl.dir = isAr(t) ? "rtl" : "ltr";
+  fl.innerHTML = morph(t); fl.classList.remove("sw");
   delete fk.dataset.busy;
 };
 async function pressKeys(el) {
@@ -140,43 +168,43 @@ async function pressKeys(el) {
 const morph = t => t.split(/(\s+)/).map((w, i) => /^\s+$/.test(w) ? w : `<span class="m" style="--i:${i}">${w}</span>`).join("");
 
 // ---------- شكل البرنامج (نسخة تفاعلية من الواجهة) ----------
-const A = C.app, WEEK = ["سبت", "أحد", "اتنين", "تلات", "أربع", "خميس", "جمعة"], BARS = [9, 14, 7, 18, 12, 16, 10];
+const A = C.app, WEEK = M.days, BARS = [9, 14, 7, 18, 12, 16, 10];
 const [tryGood] = convert(A.tryBad);
 const winCtl = { mac: `<span class="tl"><i></i><i></i><i></i></span>`, win: `<span class="wc"><i>–</i><i>▢</i><i>✕</i></span>`, linux: `<span class="gc"><i>✕</i></span>` }[ME || "mac"];
 const tog = (lbl, on, sub = "") => `<button class="set" role="switch" aria-checked="${on}"><span><b>${lbl}</b>${sub ? `<small>${sub}</small>` : ""}</span><i class="sw"></i></button>`;
 const seg = (lbl, opts, on, attr = "") => `<div class="set"><span><b>${lbl}</b></span><div class="seg" ${attr}>${opts.map((o, i) => `<button data-v="${o[0]}" class="${i === on ? "on" : ""}">${o[1]}</button>`).join("")}</div></div>`;
 const screens = {
-  home: `<header><h4>الرئيسية</h4><p>كل حاجة محتاجها في مكان واحد</p></header>
-    <div class="pc soft row2"><div><b>الاختصار بتاعك</b><small>حدّد أي نص اتكتب غلط واضغط</small></div>${kbd(KEYS, "mk")}</div>
-    <div class="pc"><div class="ph"><b>جرّب هنا</b><button class="lnk" id="reTry">رجّع المثال</button></div>
-      <div class="chips3"><span data-s="1"><i>1</i>اكتب</span><span data-s="2"><i>2</i>حدّد الكلام</span><span data-s="3"><i>3</i>اضغط الاختصار</span></div>
-      <div class="field"><span id="mty" dir="ltr"></span><span class="caret"></span></div>
-      <div class="pf"><span class="st" id="mst">جاهز</span>${kbd(KEYS, "xs")}</div></div>
-    <div class="row3"><div class="pc"><b>النهارده</b><div class="nums"><div><strong>12</strong><small>تحويل</small></div><div><strong>480</strong><small>حرف</small></div><div><strong>2 د</strong><small>وفّرتهم</small></div></div></div>
-    ${ME === "mac" || !ME ? `<div class="pc warn"><div class="ph"><b>الأذونات</b><span class="tag o">مش متفعّل</span></div><small>حوّل محتاج إذن Accessibility علشان يقرأ الكلام المحدد ويبدّله.</small><button class="mbtn">افتح الإعدادات</button></div>`
-      : `<div class="pc good"><div class="ph"><b>التحديثات</b><span class="tag g">محدّث</span></div><small>عندك أحدث نسخة من حوّل. هنبلّغك لو نزل جديد.</small><button class="mbtn o">افحص دلوقتي</button></div>`}</div>`,
-  keys: `<header><h4>الاختصارات</h4><p>اختار الاختصار اللي يريحك</p></header>
-    <div class="pc soft row2"><div><b>اختصار التحويل</b><small id="recHint">اضغط «غيّر» وبعدين الاختصار الجديد</small></div><div class="rec">${kbd(KEYS, "mk")}<button class="mbtn" id="rec">غيّر</button></div></div>
-    <div class="pc list"><div><b>الاتجاه</b><span>تلقائي · عربي ⇄ إنجليزي</span></div><div><b>لو مفيش كلام محدد</b><span>يطلب منك تحدد الأول</span></div><div><b>الاختصار الافتراضي</b><span dir="ltr">${ME === "mac" ? "⌃K" : "Ctrl + Alt + K"}</span></div></div>
-    ${ME === "linux" ? `<div class="pc note">على KDE و XFCE: انسخ أمر التحويل من هنا وضيفه كاختصار مخصص من إعدادات الكيبورد.</div>` : ""}`,
-  chart: `<header><h4>النشاط</h4><p>أرقامك، على جهازك بس</p></header>
-    <div class="row3 n3"><div class="pc"><strong>86</strong><small>تحويل الأسبوع ده</small></div><div class="pc"><strong>3,420</strong><small>حرف</small></div><div class="pc"><strong>14 د</strong><small>وقت وفّرته</small></div></div>
-    <div class="pc"><div class="ph"><b>آخر 7 أيام</b><small>تحويلات</small></div><div class="bars">${BARS.map((v, i) => `<div><i style="--h:${v / 18}"><em>${v}</em></i><small>${WEEK[i]}</small></div>`).join("")}</div></div>`,
-  gear: `<header><h4>الإعدادات</h4><p>ظبّط حوّل على مزاجك</p></header>
-    <div class="pc list sets">${tog("يفتح مع الجهاز", true)}${tog(ME === "win" ? "أيقونة في الـ Tray" : "أيقونة في شريط القوائم", true)}${ME === "linux" ? "" : tog("غيّر لغة الكيبورد بعد التحويل", true)}${tog("صوت هادي بعد التحويل", false)}${tog("افحص التحديثات تلقائياً", true, "الاتصال الوحيد بالإنترنت")}</div>
-    <div class="pc list">${seg("اللغة", [["ar", "العربية"], ["en", "English"]], 0)}${seg("المظهر", [["light", "فاتح"], ["dark", "داكن"], ["auto", "تلقائي"]], 2, 'id="mTheme"')}</div>`,
-  info: `<div class="about"><img src="assets/app-icon.png" alt="" width="84" height="84"><h4>حوّل <span>| Hawwel</span></h4><p class="v" data-ver="${ME || "mac"}">v${D[ME || "mac"].ver}</p><p>ضغطة واحدة. والكلام يرجع صح.</p>
-    <div class="tags"><span>مجاني</span><span>مفتوح المصدر</span><span>MIT</span><span>أوفلاين</span></div>
-    <div class="ab"><a class="mbtn" href="${L.github}" target="_blank" rel="noopener">${ico("github", 14)} GitHub</a><a class="mbtn o" href="${L.issues}" target="_blank" rel="noopener">ابعت ملاحظة</a></div><small>© 2026 Ashraf Abdulmonem</small></div>`
+  home: `<header><h4>${M.homeH}</h4><p>${M.homeP}</p></header>
+    <div class="pc soft row2"><div><b>${M.yours}</b><small>${M.yoursP}</small></div>${kbd(KEYS, "mk")}</div>
+    <div class="pc"><div class="ph"><b>${M.tryH}</b><button class="lnk" id="reTry">${M.reset}</button></div>
+      <div class="chips3">${M.s.map((x, i) => `<span data-s="${i + 1}"><i>${i + 1}</i>${x}</span>`).join("")}</div>
+      <div class="field"><span id="mty"></span><span class="caret"></span></div>
+      <div class="pf"><span class="st" id="mst">${M.ready}</span>${kbd(KEYS, "xs")}</div></div>
+    <div class="row3"><div class="pc"><b>${M.today}</b><div class="nums"><div><strong>12</strong><small>${M.conv}</small></div><div><strong>480</strong><small>${M.chars}</small></div><div><strong>${M.savedV}</strong><small>${M.saved}</small></div></div></div>
+    ${ME === "mac" || !ME ? `<div class="pc warn"><div class="ph"><b>${M.perm}</b><span class="tag o">${M.permOff}</span></div><small>${M.permText}</small><button class="mbtn">${M.openSet}</button></div>`
+      : `<div class="pc good"><div class="ph"><b>${M.upd}</b><span class="tag g">${M.updOk}</span></div><small>${M.updText}</small><button class="mbtn o">${M.checkNow}</button></div>`}</div>`,
+  keys: `<header><h4>${M.keysH}</h4><p>${M.keysP}</p></header>
+    <div class="pc soft row2"><div><b>${M.convKey}</b><small id="recHint">${M.recHint}</small></div><div class="rec">${kbd(KEYS, "mk")}<button class="mbtn" id="rec">${M.change}</button></div></div>
+    <div class="pc list"><div><b>${M.dirB}</b><span>${M.dirV}</span></div><div><b>${M.noSel}</b><span>${M.noSelV}</span></div><div><b>${M.defKey}</b><span dir="ltr">${ME === "mac" ? "⌃K" : "Ctrl + Alt + K"}</span></div></div>
+    ${ME === "linux" ? `<div class="pc note">${M.linuxNote}</div>` : ""}`,
+  chart: `<header><h4>${M.chartH}</h4><p>${M.chartP}</p></header>
+    <div class="row3 n3"><div class="pc"><strong>86</strong><small>${M.week}</small></div><div class="pc"><strong>3,420</strong><small>${M.chars}</small></div><div class="pc"><strong>${M.savedW}</strong><small>${M.savedT}</small></div></div>
+    <div class="pc"><div class="ph"><b>${M.last7}</b><small>${M.convs}</small></div><div class="bars">${BARS.map((v, i) => `<div><i style="--h:${v / 18}"><em>${v}</em></i><small>${WEEK[i]}</small></div>`).join("")}</div></div>`,
+  gear: `<header><h4>${M.gearH}</h4><p>${M.gearP}</p></header>
+    <div class="pc list sets">${tog(M.login, true)}${tog(ME === "win" ? M.tray : M.menubar, true)}${ME === "linux" ? "" : tog(M.switchKb, true)}${tog(M.sound, false)}${tog(M.updates, true, M.updatesSub)}</div>
+    <div class="pc list">${seg(M.langL, [["ar", "العربية"], ["en", "English"]], AR ? 0 : 1)}${seg(M.themeL, [["light", M.light], ["dark", M.dark], ["auto", M.auto]], 2, 'id="mTheme"')}</div>`,
+  info: `<div class="about"><img src="assets/app-icon.png" alt="" width="84" height="84"><h4>${AR ? "حوّل <span>| Hawwel</span>" : "Hawwel <span>| حوّل</span>"}</h4><p class="v" data-ver="${ME || "mac"}">v${D[ME || "mac"].ver}</p><p>${M.tag}</p>
+    <div class="tags">${M.tags.map(x => `<span>${x}</span>`).join("")}</div>
+    <div class="ab"><a class="mbtn" href="${L.github}" target="_blank" rel="noopener">${ico("github", 14)} GitHub</a><a class="mbtn o" href="${L.issues}" target="_blank" rel="noopener">${M.feedback}</a></div><small>© 2026 Ashraf Abdulmonem</small></div>`
 };
-$("#app").innerHTML = `<div class="center">${rv(`<span class="eyebrow">جديد</span><h2>${A.title}</h2><p class="lead">${A.text}</p>`)}</div>
+$("#app").innerHTML = `<div class="center">${rv(`<span class="eyebrow">${U.eyebrow.app}</span><h2>${A.title}</h2><p class="lead">${A.text}</p>`)}</div>
   ${rv(`<div class="show">
     <div class="win" id="win" data-wt="auto">
-      <div class="tbar" dir="ltr">${winCtl}<span class="wt">حوّل</span></div>
+      <div class="tbar" dir="ltr">${winCtl}<span class="wt">${M.name}</span></div>
       <div class="wbody">
-        <aside class="side"><div class="me"><img src="assets/app-icon.png" alt="" width="36" height="36"><div><b>حوّل</b><small data-ver="${ME || "mac"}">v${D[ME || "mac"].ver}</small></div></div>
-          <div role="tablist" aria-label="تبويبات البرنامج">${A.tabs.map((t, i) => `<button role="tab" id="t-${t[0]}" aria-controls="screen" aria-selected="${!i}" data-t="${t[0]}">${li(t[0], 17)}<span>${t[1]}</span></button>`).join("")}</div>
-          ${ME === "mac" || !ME ? `<span class="need"><i></i>محتاج إذن</span>` : `<span class="need ok"><i></i>شغّال</span>`}</aside>
+        <aside class="side"><div class="me"><img src="assets/app-icon.png" alt="" width="36" height="36"><div><b>${M.name}</b><small data-ver="${ME || "mac"}">v${D[ME || "mac"].ver}</small></div></div>
+          <div role="tablist" aria-label="${M.tablist}">${A.tabs.map((t, i) => `<button role="tab" id="t-${t[0]}" aria-controls="screen" aria-selected="${!i}" data-t="${t[0]}">${li(t[0], 17)}<span>${t[1]}</span></button>`).join("")}</div>
+          ${ME === "mac" || !ME ? `<span class="need"><i></i>${M.need}</span>` : `<span class="need ok"><i></i>${M.running}</span>`}</aside>
         <div class="screen" id="screen" role="tabpanel" tabindex="0"></div>
       </div>
       <div class="wfoot">© 2026 Ashraf Abdulmonem</div>
@@ -204,7 +232,7 @@ function showTab(t, user) {
 $$(".side [role=tab]").forEach(b => b.onclick = () => showTab(b.dataset.t, true));
 $(".side [role=tablist]").addEventListener("keydown", e => {
   const tabs = A.tabs.map(x => x[0]), i = tabs.indexOf(cur);
-  const n = { ArrowDown: 1, ArrowUp: -1, ArrowLeft: 1, ArrowRight: -1 }[e.key];
+  const n = { ArrowDown: 1, ArrowUp: -1, ArrowLeft: AR ? 1 : -1, ArrowRight: AR ? -1 : 1 }[e.key];
   if (n) { e.preventDefault(); const t = tabs[(i + n + tabs.length) % tabs.length]; showTab(t, true); $("#t-" + t).focus(); }
 });
 scr.addEventListener("pointerdown", () => { if (auto) { auto = false; clearTimeout(autoT); prog.parentNode.classList.add("off"); } });
@@ -215,8 +243,8 @@ function wire(t) {
     const r = $("#rec"), h = $("#recHint");
     r.onclick = () => {
       const on = r.classList.toggle("rec");
-      r.textContent = on ? "إلغاء" : "غيّر";
-      h.textContent = on ? "اضغط الاختصار الجديد دلوقتي…" : "اضغط «غيّر» وبعدين الاختصار الجديد";
+      r.textContent = on ? M.cancel : M.change;
+      h.textContent = on ? M.recWait : M.recHint;
       r.closest(".rec").querySelector(".kb").classList.toggle("wait", on);
     };
   }
@@ -234,27 +262,28 @@ async function miniDemo() {
   const id = runId, ok = () => id === runId && $("#mty");
   const ty = $("#mty"), st = $("#mst"), chips = $$(".chips3 span"), kb = $(".pf .kb");
   const step = n => chips.forEach(c => c.classList.toggle("on", +c.dataset.s <= n));
-  ty.dir = "ltr"; ty.textContent = ""; ty.classList.remove("sel"); st.textContent = "جاهز"; st.classList.remove("done"); step(1);
-  if (still()) { ty.dir = "rtl"; ty.textContent = tryGood; step(3); st.textContent = "تم"; st.classList.add("done"); return; }
+  const badDir = isAr(A.tryBad) ? "rtl" : "ltr", goodDir = isAr(tryGood) ? "rtl" : "ltr";
+  ty.dir = badDir; ty.textContent = ""; ty.classList.remove("sel"); st.textContent = M.ready; st.classList.remove("done"); step(1);
+  if (still()) { ty.dir = goodDir; ty.textContent = tryGood; step(3); st.textContent = M.done; st.classList.add("done"); return; }
   await sleep(500);
   for (const ch of A.tryBad) { if (!ok()) return; ty.textContent += ch; await sleep(75); }
   await sleep(500); if (!ok()) return;
   step(2); ty.classList.add("sel"); await sleep(800); if (!ok()) return;
   step(3); await pressKeys(kb); if (!ok()) return;
-  ty.classList.remove("sel"); ty.dir = "rtl"; ty.innerHTML = morph(tryGood);
-  st.textContent = "تم ✓"; st.classList.add("done");
+  ty.classList.remove("sel"); ty.dir = goodDir; ty.innerHTML = morph(tryGood);
+  st.textContent = M.done; st.classList.add("done");
 }
 showTab("home");
 
 // ---------- المميزات ----------
-$("#features").innerHTML = `<div class="center">${rv(`<span class="eyebrow">المميزات</span><h2>${C.featuresTitle}</h2><p class="lead">${C.featuresSub}</p>`)}</div>
+$("#features").innerHTML = `<div class="center">${rv(`<span class="eyebrow">${U.eyebrow.features}</span><h2>${C.featuresTitle}</h2><p class="lead">${C.featuresSub}</p>`)}</div>
   <div class="bento">${C.features.map((f, i) => rv(`<div class="card ${f[3] || ""}"><span class="fi">${li(f[0], 22)}</span><div><h3>${f[1]}</h3><p>${f[2]}</p></div>
     ${f[3] === "wide" ? `<div class="chips">${C.apps.map(a => `<span class="chip"><i style="background:${a[2]}">${a[1] ? ico(a[1], 15) : a[3]}</i>${a[0]}</span>`).join("")}<span class="chip all">${C.appsAll}</span></div>` : ""}
-    ${f[3] === "full" ? `<a class="btn o" href="${L.github}" target="_blank" rel="noopener">${ico("github", 18)} شوف الكود على GitHub</a>` : ""}</div>`, (i % 3) * .08, f[3] || "")).join("")}</div>`;
+    ${f[3] === "full" ? `<a class="btn o" href="${L.github}" target="_blank" rel="noopener">${ico("github", 18)} ${U.code}</a>` : ""}</div>`, (i % 3) * .08, f[3] || "")).join("")}</div>`;
 
 // ---------- جرّبه ----------
-$("#try").innerHTML = rv(`<div class="try"><span class="eyebrow">تجربة حيّة</span><h2>${C.try.title}</h2><p>${C.try.sub}</p>
-  <div class="tbox"><textarea id="inp" placeholder="${C.try.ph}" dir="auto" aria-label="اكتب هنا"></textarea>
+$("#try").innerHTML = rv(`<div class="try"><span class="eyebrow">${U.eyebrow.try}</span><h2>${C.try.title}</h2><p>${C.try.sub}</p>
+  <div class="tbox"><textarea id="inp" placeholder="${C.try.ph}" dir="auto" aria-label="${U.tryAria}"></textarea>
   <div class="arrow" aria-hidden="true">${li("swap", 20)}</div>
   <div class="outw"><div class="out warn" id="out" aria-live="polite">—</div><button class="icon cp" id="cp" aria-label="${C.try.copy}" hidden>${li("copy", 17)}</button></div></div></div>`);
 const inp = $("#inp"), out = $("#out"), cp = $("#cp");
@@ -275,7 +304,7 @@ if (C.video) {
 
 // ---------- التحميل ----------
 const DL = C.download;
-$("#download").innerHTML = `<div class="center">${rv(`<span class="eyebrow">التحميل</span><h2>${DL.title}</h2><p class="lead">${DL.text}</p>`)}</div>
+$("#download").innerHTML = `<div class="center">${rv(`<span class="eyebrow">${U.eyebrow.download}</span><h2>${DL.title}</h2><p class="lead">${DL.text}</p>`)}</div>
   <div class="plats">${ORDER.map((o, i) => rv(`<article class="plat ${o === ME ? "me" : ""}">
     ${o === ME ? `<span class="rib">${DL.yours}</span>` : D[o].isNew ? `<span class="rib o">${DL.isNew}</span>` : ""}
     <span class="pi">${osIco(o, 30)}</span><h3>${D[o].name}</h3>
@@ -287,20 +316,20 @@ $("#download").innerHTML = `<div class="center">${rv(`<span class="eyebrow">ال
 
 // ---------- التثبيت ----------
 const I = C.install;
-$("#install").innerHTML = `<div class="center">${rv(`<span class="eyebrow">التثبيت</span><h2>${I.title}</h2><p class="lead">${I.text}</p>`)}</div>
-  ${rv(`<div class="inst"><div class="otabs" role="tablist" aria-label="نظام التشغيل">${ORDER.map(o => `<button role="tab" id="it-${o}" data-o="${o}" aria-controls="ip">${osIco(o, 17)} ${D[o].name}</button>`).join("")}</div>
+$("#install").innerHTML = `<div class="center">${rv(`<span class="eyebrow">${U.eyebrow.install}</span><h2>${I.title}</h2><p class="lead">${I.text}</p>`)}</div>
+  ${rv(`<div class="inst"><div class="otabs" role="tablist" aria-label="${U.osTabs}">${ORDER.map(o => `<button role="tab" id="it-${o}" data-o="${o}" aria-controls="ip">${osIco(o, 17)} ${D[o].name}</button>`).join("")}</div>
   <div class="ipanel" id="ip" role="tabpanel"></div></div>`)}`;
-const copyBtn = c => `<div class="code" dir="ltr"><code>${c}</code><button class="icon" aria-label="انسخ الأمر" data-copy="${c}">${li("copy", 16)}</button></div>`;
+const copyBtn = c => `<div class="code" dir="ltr"><code>${c}</code><button class="icon" aria-label="${U.copyCmd}" data-copy="${c}">${li("copy", 16)}</button></div>`;
 function showInst(o) {
   $$(".otabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.o === o));
   const x = I[o];
   $("#ip").innerHTML = `<ol class="isteps">${x.steps.map(s => `<li><p>${s[0]}</p>${s[1] ? copyBtn(s[1]) : ""}</li>`).join("")}</ol>
-    <div class="inotes">${x.notes.map(n => `<div><b>${n[0]}</b><p ${/^[a-z]/i.test(n[1]) && !/[؀-ۿ]/.test(n[1]) ? 'dir="ltr" class="mono"' : ""}>${n[1]}</p></div>`).join("")}</div>
+    <div class="inotes">${x.notes.map(n => `<div><b>${n[0]}</b><p ${/^(bash|xdotool)/.test(n[1]) ? 'dir="ltr" class="mono"' : ""}>${n[1]}</p></div>`).join("")}</div>
     <a class="btn" data-dl="${o}" href="${D[o].url}">${osIco(o, 18)} ${D[o].label}</a>`;
 }
 $$(".otabs button").forEach(b => b.onclick = () => showInst(b.dataset.o));
 $(".otabs").addEventListener("keydown", e => {
-  const n = { ArrowLeft: 1, ArrowRight: -1 }[e.key]; if (!n) return;
+  const n = { ArrowLeft: AR ? 1 : -1, ArrowRight: AR ? -1 : 1 }[e.key]; if (!n) return;
   const bs = $$(".otabs button"), i = bs.findIndex(b => b.getAttribute("aria-selected") === "true"), b = bs[(i + n + bs.length) % bs.length];
   showInst(b.dataset.o); b.focus();
 });
@@ -315,7 +344,7 @@ document.addEventListener("click", async e => {
 });
 
 // ---------- الأسئلة ----------
-$("#faq").innerHTML = `<div class="faq"><div class="center">${rv(`<span class="eyebrow">الأسئلة</span><h2>${C.faqTitle}</h2>`)}</div>
+$("#faq").innerHTML = `<div class="faq"><div class="center">${rv(`<span class="eyebrow">${U.eyebrow.faq}</span><h2>${C.faqTitle}</h2>`)}</div>
   ${C.faq.map((q, i) => rv(`<div class="q"><button aria-expanded="false" aria-controls="a${i}" id="q${i}">${q[0]}</button><div class="a" id="a${i}" role="region" aria-labelledby="q${i}"><p>${q[1]}</p></div></div>`, i * .05)).join("")}
   <p class="more">${C.faqMore} <a href="${L.issues}" target="_blank" rel="noopener">${C.faqIssue}</a></p></div>`;
 $$(".q>button").forEach(b => b.onclick = () => b.setAttribute("aria-expanded", b.parentNode.classList.toggle("o")));
@@ -325,7 +354,7 @@ $("#cta").innerHTML = rv(`<div class="band"><img src="assets/icon.svg" alt="" wi
 
 // ---------- الفوتر ----------
 $("#foot").innerHTML = `<div class="wrap">
-  <div class="ft"><div><img class="logo l" src="assets/logo-blue.svg" alt="حوّل Hawwel" width="88" height="44"><img class="logo d" src="assets/logo-white.svg" alt="" width="88" height="44"><p>${C.footer.tag}</p></div>
+  <div class="ft"><div><img class="logo l" src="assets/logo-blue.svg" alt="${U.logoAlt}" width="88" height="44"><img class="logo d" src="assets/logo-white.svg" alt="" width="88" height="44"><p>${C.footer.tag}</p></div>
   <div class="soc">${C.social.filter(s => has(L[s[1]])).map(s => `<a href="${L[s[1]]}" target="_blank" rel="noopener" aria-label="${s[0]}">${ico(s[1], 18)}<span>${s[0]}</span></a>`).join("")}</div></div>
   <div class="fb"><p>© 2026 Hawwel · <a href="${L.github}" target="_blank" rel="noopener">${C.footer.oss}</a></p>
   <p>${C.footer.by} ${has(L.dev) ? `<a href="${L.dev}" target="_blank" rel="noopener">${C.footer.dev}</a>` : `<b>${C.footer.dev}</b>`}</p></div></div>`;
@@ -347,10 +376,10 @@ function countUp(el) {
 const ty = $("#ty"), dir = $("#dir"), heroKb = $(".stage .kb");
 async function loop() {
   const pairs = C.pairs.map(b => [b, convert(b)[0]]);
-  if (still()) { ty.dir = "rtl"; ty.textContent = pairs[0][1]; return; }
+  if (still()) { ty.dir = isAr(pairs[0][1]) ? "rtl" : "ltr"; ty.textContent = pairs[0][1]; return; }
   for (let i = 0; ; i = (i + 1) % pairs.length) {
     const [bad, good] = pairs[i], toAr = !isAr(bad);
-    dir.textContent = toAr ? "EN → ع" : "ع → EN";
+    dir.textContent = toAr ? U.toAr : U.toEn;
     ty.dir = toAr ? "ltr" : "rtl"; ty.textContent = "";
     for (const ch of bad) { ty.textContent += ch; await sleep(95); }
     await sleep(650);
@@ -369,7 +398,7 @@ if (location.hash) { try { const t = $(location.hash); if (t) requestAnimationFr
 
 // ---------- آخر إصدار لكل نظام من GitHub ----------
 const fmtSize = b => !b ? "" : b < 1048576 ? Math.max(1, Math.round(b / 1024)) + " KB" : (b / 1048576).toFixed(1) + " MB";
-const fmtDate = d => { try { return new Intl.DateTimeFormat("ar-EG-u-nu-latn", { day: "numeric", month: "long" }).format(new Date(d)); } catch (e) { return ""; } };
+const fmtDate = d => { try { return new Intl.DateTimeFormat(C.dateLocale, AR ? { day: "numeric", month: "long" } : { month: "short", day: "numeric" }).format(new Date(d)); } catch (e) { return ""; } };
 function applyRel(rel) {
   Object.entries(rel).forEach(([o, r]) => {
     if (!D[o] || !r.url) return;
