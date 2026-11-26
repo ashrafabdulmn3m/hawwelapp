@@ -3,33 +3,52 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hawwel | حوّل</title>
-<meta name="description" content="حوّل الكلام المكتوب بلغة الكيبورد الغلط بين العربية والإنجليزية بضغطة واحدة.">
-<link rel="icon" href="assets/favicon.png">
+<title>حوّل | Hawwel: صلّح الكلام اللي اتكتب بلغة الكيبورد الغلط</title>
+<meta name="description" content="حوّل برنامج مجاني ومفتوح المصدر بيصلّح الكلام اللي اتكتب بلغة الكيبورد الغلط بين العربية والإنجليزية بضغطة واحدة. لماك وويندوز ولينكس.">
+<meta name="theme-color" content="#1E87E4">
+<meta property="og:type" content="website">
+<meta property="og:title" content="حوّل | Hawwel">
+<meta property="og:description" content="ضغطة واحدة. والكلام يرجع صح. مجاني لماك وويندوز ولينكس.">
+<meta property="og:image" content="assets/og.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<script>try{var t=localStorage.getItem("theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
 </head>
 <body>
+<a class="skip" href="#main">انتقل للمحتوى</a>
 <header class="bar"><div class="wrap row">
-  <a href="#top" class="brand"><img class="logo l" src="assets/logo-light.png" alt="Hawwel"><img class="logo d" src="assets/logo-dark.png" alt="Hawwel"></a>
-  <nav id="nav"></nav>
-  <button id="theme" class="icon" aria-label="تبديل الوضع الليلي"></button>
+  <a href="#top" class="brand" aria-label="حوّل، الصفحة الرئيسية"><img class="logo l" src="assets/logo-blue.svg" alt="حوّل Hawwel" width="96" height="48"><img class="logo d" src="assets/logo-white.svg" alt="" width="96" height="48"></a>
+  <nav id="nav" aria-label="القائمة الرئيسية"></nav>
+  <div class="tools">
+    <a class="btn sm" href="#download" id="navdl"></a>
+    <button id="theme" class="icon" aria-label="تبديل الوضع الليلي"></button>
+    <button id="menu" class="icon only-m" aria-label="القائمة" aria-expanded="false" aria-controls="nav"></button>
+  </div>
 </div></header>
 <div class="glyphs" id="glyphs" aria-hidden="true"></div>
-<main id="top">
-  <section class="hero wrap" id="hero"></section>
+<main id="main">
+  <section class="hero wrap" id="top"></section>
+  <section class="wrap stats" id="stats" aria-label="أرقام"></section>
   <section class="wrap" id="problem"></section>
-  <section class="wrap" id="fix"></section>
+  <section class="wrap" id="how"></section>
+  <section class="wrap" id="app"></section>
   <section class="wrap" id="features"></section>
-  <section class="wrap" id="apps"></section>
   <section class="wrap" id="try"></section>
-  <section class="wrap" id="video"></section>
+  <section class="wrap" id="video" hidden></section>
   <section class="wrap" id="download"></section>
+  <section class="wrap" id="install"></section>
   <section class="wrap" id="faq"></section>
+  <section class="wrap" id="cta"></section>
 </main>
-<footer class="wrap" id="foot"></footer>
+<footer id="foot"></footer>
 <script src="icons.js"></script>
 <script src="content.js"></script>
 <script src="script.js"></script>
