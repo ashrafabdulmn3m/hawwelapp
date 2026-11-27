@@ -1,0 +1,91 @@
+# Hawwel (حوّل)
+
+> Hawwel is a free, open-source desktop app for macOS, Windows and Linux that fixes text typed in the wrong keyboard layout between Arabic and English. Select the text, press one shortcut, and Hawwel converts it in place, in any app. It works offline and never stores or sends your text.
+
+Example: typing "lvpfh" with the English layout active when you meant Arabic becomes "مرحبا"; typing "اثممخ" with the Arabic layout active when you meant English becomes "hello".
+
+- Website (Arabic, default): https://hawwelapp.vercel.app/
+- Website (English): https://hawwelapp.vercel.app/?lang=en
+- Source code (MIT license): https://github.com/ashrafabdulmn3m/Hawwel
+- Author: Ashraf Abdulmonem
+
+## Download
+
+The latest version for each platform is always on GitHub Releases: https://github.com/ashrafabdulmn3m/Hawwel/releases
+
+- [macOS 2.0.2](https://github.com/ashrafabdulmn3m/Hawwel/releases/download/macos-v2.0.2/Hawwel-2.0.2.dmg): macOS 14 or later
+- [Windows 2.0.0](https://github.com/ashrafabdulmn3m/Hawwel/releases/download/win-v2.0.0/Hawwel-Setup.exe): Windows 10 / 11 · 64-bit
+- [Linux 2.0.0](https://github.com/ashrafabdulmn3m/Hawwel/releases/download/linux-v2.0.0/Hawwel-Linux.tar.gz): Python 3.9+ · X11 / Wayland
+
+## Features
+
+- **Works in any app**: Browsers, Word, Photoshop, Notes, VS Code… Hawwel works on top of everything.
+- **Your shortcut, your way**: Defaults to ⌃K on Mac and Ctrl+Alt+K on Windows and Linux, and you can change it.
+- **Detects the direction**: Arabic to English or the other way around, no choosing needed.
+- **Fixes your keyboard too**: After converting, it switches the keyboard to the right language so you can keep typing. (Mac & Windows)
+- **Your activity stats**: Conversions, characters, and time saved. All on your computer.
+- **Lives in the menu bar**: A tiny icon in the menu bar or system tray, and it can launch at login.
+- **Arabic & English, light & dark**: The interface in your language, in the mode that's easy on your eyes.
+- **Offline and private**: Your text is never saved and never sent anywhere.
+- **Open source**: All the code is on GitHub under the MIT license. Read it, review it, or contribute.
+
+## Default shortcut
+
+- macOS: Control + K (⌃K)
+- Windows and Linux: Ctrl + Alt + K
+- The shortcut can be changed from the Shortcuts tab in the app.
+
+## Installation notes
+
+The app is not code-signed yet, so the OS may warn on first launch.
+
+- macOS: drag Hawwel to Applications, open it, then use System Settings → Privacy & Security → Open Anyway (or run `xattr -cr /Applications/Hawwel.app`). Grant Accessibility permission when asked.
+- Windows: run Hawwel-Setup.exe. If SmartScreen appears, click More info → Run anyway. Hawwel lives in the system tray.
+- Linux: extract Hawwel-Linux.tar.gz and run `bash Hawwel/packaging/install.sh`. Needs Python 3.9+, and xdotool/xclip on X11 or wl-clipboard/ydotool on Wayland.
+
+## FAQ
+
+### What is Hawwel?
+A small app that converts text typed in the wrong keyboard layout between Arabic and English. Select it, press the shortcut, done.
+
+### Is it free?
+Yes. Completely free and open source under the MIT license, on Mac, Windows and Linux. No catch.
+
+### Does it collect my data?
+No. It works offline and your text is never saved. Stats stay on your computer. The only network use is the update check, which you can turn off in Settings.
+
+### Why does macOS ask for Accessibility permission?
+To copy the selected text and paste the converted text in its place, Hawwel sends the same keystrokes you would (⌘C and ⌘V). Your clipboard is restored right after.
+
+### Why does my computer warn me when installing?
+Because the app isn't code-signed by Apple or Microsoft yet. All the code is open on GitHub for you to review. See the install steps above.
+
+### It doesn't work in Terminal or some app?
+On Windows, Hawwel doesn't work inside apps running as Administrator, or in Terminal / CMD / PowerShell, because Ctrl+C there stops the running program instead of copying.
+
+### Can I change the shortcut?
+Yes, from the Shortcuts tab in the Hawwel window. On Linux (other than GNOME) you add it in your keyboard settings.
+
+### Will more languages be added?
+Yes, new languages and big updates are coming soon.
+
+## بالعربي
+
+حوّل برنامج مجاني ومفتوح المصدر لماك وويندوز ولينكس، بيصلّح الكلام اللي اتكتب بلغة الكيبورد الغلط بين العربية والإنجليزية. حدّد الكلام، اضغط الاختصار، والكلام يرجع صح في أي برنامج. بيشتغل من غير إنترنت ومش بيحفظ أو يبعت أي نص.
+
+- **إيه هو حوّل؟** برنامج صغير بيحوّل النص المكتوب بلغة الكيبورد الغلط بين العربية والإنجليزية. حدّد الكلام، اضغط الاختصار، يرجع صح.
+- **هل هو مجاني؟** أيوه، مجاني بالكامل ومفتوح المصدر برخصة MIT، على ماك وويندوز ولينكس. ومفيش حاجة مخبّية.
+- **هل بيجمع بياناتي؟** لأ. بيشتغل من غير إنترنت، والنص نفسه عمره ما بيتحفظ. الإحصائيات بتفضل على جهازك. الاتصال الوحيد هو فحص التحديثات، وتقدر تقفله من الإعدادات.
+- **ليه ماك بيطلب إذن Accessibility؟** عشان ينسخ الكلام المحدد ويلصق المتحوّل مكانه، حوّل بيبعت نفس الضغطات اللي انت بتعملها (⌘C و ⌘V). والحافظة بترجع زي ما كانت على طول.
+- **ليه الجهاز بيحذّرني وأنا بسطّبه؟** لأن البرنامج لسه مش موقّع رقمياً من Apple أو Microsoft. الكود كله مفتوح على GitHub وتقدر تراجعه. شوف خطوات التثبيت فوق.
+- **مش شغّال في Terminal أو برنامج معيّن؟** على ويندوز، حوّل مش بيشتغل جوه برامج شغّالة As Administrator أو Terminal / CMD / PowerShell، لأن Ctrl+C هناك بيوقف البرنامج بدل ما ينسخ.
+- **أقدر أغيّر الاختصار؟** أيوه، من تبويب الاختصارات في نافذة حوّل. على لينكس (غير GNOME) بتضيفه من إعدادات الكيبورد.
+- **هل هتتضاف لغات تانية؟** أيوه، لغات جديدة وتحديثات كبيرة جاية قريباً.
+
+## Contact
+
+- Email: hawwelapp@gmail.com
+- Report a bug or suggest a feature: https://github.com/ashrafabdulmn3m/Hawwel/issues
+- Facebook: https://www.facebook.com/profile.php?id=61596597707274
+- Instagram: https://www.instagram.com/hawwelapp_/
+- YouTube: https://www.youtube.com/@HawwelApp

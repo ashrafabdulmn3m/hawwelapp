@@ -3,33 +3,55 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>حوّل | Hawwel: صلّح الكلام اللي اتكتب بلغة الكيبورد الغلط</title>
-<meta name="description" content="حوّل برنامج مجاني ومفتوح المصدر بيصلّح الكلام اللي اتكتب بلغة الكيبورد الغلط بين العربية والإنجليزية بضغطة واحدة. لماك وويندوز ولينكس.">
+<title>حوّل Hawwel | صلّح الكتابة بلغة الكيبورد الغلط بين العربي والإنجليزي</title>
+<meta name="description" content="حوّل برنامج مجاني بيصلّح الكلام اللي اتكتب بلغة الكيبورد الغلط، من إنجليزي لعربي ومن عربي لإنجليزي، بضغطة واحدة. لماك وويندوز ولينكس ومن غير إنترنت.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="Ashraf Abdulmonem">
+<meta name="google-site-verification" content="YmKvpTZ5JT2xAfm_8Eef8WOzkR33GtgMYgAgWF-zS8U">
 <meta name="theme-color" content="#1E87E4">
+<link rel="canonical" href="https://hawwelapp.vercel.app/" id="canon">
+<link rel="alternate" hreflang="ar" href="https://hawwelapp.vercel.app/">
+<link rel="alternate" hreflang="en" href="https://hawwelapp.vercel.app/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://hawwelapp.vercel.app/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="حوّل | Hawwel">
-<meta property="og:description" content="ضغطة واحدة. والكلام يرجع صح. مجاني لماك وويندوز ولينكس.">
-<meta property="og:image" content="assets/og.jpg">
+<meta property="og:site_name" content="حوّل Hawwel">
+<meta property="og:url" content="https://hawwelapp.vercel.app/">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="حوّل | Hawwel: صلّح الكتابة بلغة الكيبورد الغلط">
+<meta property="og:description" content="ضغطة واحدة والكلام يرجع صح بين العربي والإنجليزي. مجاني ومفتوح المصدر لماك وويندوز ولينكس.">
+<meta property="og:image" content="https://hawwelapp.vercel.app/assets/og.jpg">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="حوّل Hawwel: تحويل الكتابة بين العربي والإنجليزي بضغطة">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="alternate" hreflang="ar" href="?lang=ar">
-<link rel="alternate" hreflang="en" href="?lang=en">
-<link rel="icon" type="image/svg+xml" href="assets/icon.svg">
-<link rel="icon" type="image/png" href="assets/favicon.png">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="twitter:title" content="حوّل | Hawwel: صلّح الكتابة بلغة الكيبورد الغلط">
+<meta name="twitter:description" content="ضغطة واحدة والكلام يرجع صح بين العربي والإنجليزي. مجاني لماك وويندوز ولينكس.">
+<meta name="twitter:image" content="https://hawwelapp.vercel.app/assets/og.jpg">
+<link rel="icon" type="image/svg+xml" href="/assets/icon.svg">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"></noscript>
 <link rel="stylesheet" href="styles.css">
 <script>
 (function(){var d=document.documentElement,t,s,q=new URLSearchParams(location.search).get("lang");
 try{t=localStorage.getItem("theme");s=localStorage.getItem("lang")}catch(e){}
 d.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
 // اللغة: ?lang= في الرابط ← آخر اختيار ← لغة المتصفح (لو فيها عربي يبقى عربي)
-var l=(q==="ar"||q==="en")?q:(s==="ar"||s==="en")?s:((navigator.languages||[navigator.language||""]).some(function(x){return /^ar/i.test(x)})?"ar":"en");
+// محركات البحث: الرابط الأساسي عربي دايماً، والإنجليزي على ?lang=en
+var bot=/bot|crawl|spider|slurp|Google-InspectionTool|facebookexternalhit/i.test(navigator.userAgent);
+var l=(q==="ar"||q==="en")?q:bot?"ar":(s==="ar"||s==="en")?s:((navigator.languages||[navigator.language||""]).some(function(x){return /^ar/i.test(x)})?"ar":"en");
 if(q===l){try{localStorage.setItem("lang",l)}catch(e){}}
-d.lang=l;d.dir=l==="ar"?"rtl":"ltr";})();
+d.lang=l;d.dir=l==="ar"?"rtl":"ltr";
+if(q==="en"){var c=document.getElementById("canon");if(c)c.href="https://hawwelapp.vercel.app/?lang=en"}})();
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://hawwelapp.vercel.app/#site","url":"https://hawwelapp.vercel.app/","name":"حوّل Hawwel","alternateName":["Hawwel","حول"],"inLanguage":["ar","en"]},{"@type":"Person","@id":"https://hawwelapp.vercel.app/#author","name":"Ashraf Abdulmonem"},{"@type":"SoftwareApplication","@id":"https://hawwelapp.vercel.app/#app","name":"حوّل Hawwel","alternateName":"Hawwel","url":"https://hawwelapp.vercel.app/","description":"برنامج مجاني ومفتوح المصدر بيصلّح الكلام اللي اتكتب بلغة الكيبورد الغلط بين العربية والإنجليزية بضغطة واحدة.","applicationCategory":"UtilitiesApplication","operatingSystem":"macOS 14+, Windows 10/11, Linux","softwareVersion":"2.0.2","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"downloadUrl":"https://github.com/ashrafabdulmn3m/Hawwel/releases","image":"https://hawwelapp.vercel.app/assets/icon-512.png","screenshot":"https://hawwelapp.vercel.app/assets/og.jpg","author":{"@id":"https://hawwelapp.vercel.app/#author"},"inLanguage":["ar","en"],"sameAs":["https://github.com/ashrafabdulmn3m/Hawwel","https://www.facebook.com/profile.php?id=61596597707274","https://www.instagram.com/hawwelapp_/","https://www.youtube.com/@HawwelApp"]},{"@type":"FAQPage","@id":"https://hawwelapp.vercel.app/#faq","inLanguage":"ar","mainEntity":[{"@type":"Question","name":"إيه هو حوّل؟","acceptedAnswer":{"@type":"Answer","text":"برنامج صغير بيحوّل النص المكتوب بلغة الكيبورد الغلط بين العربية والإنجليزية. حدّد الكلام، اضغط الاختصار، يرجع صح."}},{"@type":"Question","name":"هل هو مجاني؟","acceptedAnswer":{"@type":"Answer","text":"أيوه، مجاني بالكامل ومفتوح المصدر برخصة MIT، على ماك وويندوز ولينكس. ومفيش حاجة مخبّية."}},{"@type":"Question","name":"هل بيجمع بياناتي؟","acceptedAnswer":{"@type":"Answer","text":"لأ. بيشتغل من غير إنترنت، والنص نفسه عمره ما بيتحفظ. الإحصائيات بتفضل على جهازك. الاتصال الوحيد هو فحص التحديثات، وتقدر تقفله من الإعدادات."}},{"@type":"Question","name":"ليه ماك بيطلب إذن Accessibility؟","acceptedAnswer":{"@type":"Answer","text":"عشان ينسخ الكلام المحدد ويلصق المتحوّل مكانه، حوّل بيبعت نفس الضغطات اللي انت بتعملها (⌘C و ⌘V). والحافظة بترجع زي ما كانت على طول."}},{"@type":"Question","name":"ليه الجهاز بيحذّرني وأنا بسطّبه؟","acceptedAnswer":{"@type":"Answer","text":"لأن البرنامج لسه مش موقّع رقمياً من Apple أو Microsoft. الكود كله مفتوح على GitHub وتقدر تراجعه. شوف خطوات التثبيت فوق."}},{"@type":"Question","name":"مش شغّال في Terminal أو برنامج معيّن؟","acceptedAnswer":{"@type":"Answer","text":"على ويندوز، حوّل مش بيشتغل جوه برامج شغّالة As Administrator أو Terminal / CMD / PowerShell، لأن Ctrl+C هناك بيوقف البرنامج بدل ما ينسخ."}},{"@type":"Question","name":"أقدر أغيّر الاختصار؟","acceptedAnswer":{"@type":"Answer","text":"أيوه، من تبويب الاختصارات في نافذة حوّل. على لينكس (غير GNOME) بتضيفه من إعدادات الكيبورد."}},{"@type":"Question","name":"هل هتتضاف لغات تانية؟","acceptedAnswer":{"@type":"Answer","text":"أيوه، لغات جديدة وتحديثات كبيرة جاية قريباً."}}]}]}
 </script>
 </head>
 <body>
@@ -46,7 +68,10 @@ d.lang=l;d.dir=l==="ar"?"rtl":"ltr";})();
 </div></header>
 <div class="glyphs" id="glyphs" aria-hidden="true"></div>
 <main id="main">
-  <section class="hero wrap" id="top"></section>
+  <section class="hero wrap" id="top">
+    <h1>كتبت بلغة الكيبورد الغلط؟<br><span class='blue'>صلّحها بضغطة.</span></h1><p class="sub">حدّد الكلام، اضغط اختصارك، وحوّل يرجّعه صح بين العربية والإنجليزية، في أي برنامج بتكتب فيه.</p>
+    <p><a class="btn" href="https://github.com/ashrafabdulmn3m/Hawwel/releases">حمّل حوّل مجاناً لماك وويندوز ولينكس</a></p>
+  </section>
   <section class="wrap stats" id="stats" aria-label="أرقام"></section>
   <section class="wrap" id="problem"></section>
   <section class="wrap" id="how"></section>
@@ -60,8 +85,8 @@ d.lang=l;d.dir=l==="ar"?"rtl":"ltr";})();
   <section class="wrap" id="cta"></section>
 </main>
 <footer id="foot"></footer>
-<script src="icons.js"></script>
-<script src="content.js"></script>
-<script src="script.js"></script>
+<script src="icons.js" defer></script>
+<script src="content.js" defer></script>
+<script src="script.js" defer></script>
 </body>
 </html>

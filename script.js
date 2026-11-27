@@ -356,7 +356,7 @@ $("#cta").innerHTML = rv(`<div class="band"><img src="assets/icon.svg" alt="" wi
 $("#foot").innerHTML = `<div class="wrap">
   <div class="ft"><div><img class="logo l" src="assets/logo-blue.svg" alt="${U.logoAlt}" width="88" height="44"><img class="logo d" src="assets/logo-white.svg" alt="" width="88" height="44"><p>${C.footer.tag}</p></div>
   <div class="soc">${C.social.filter(s => has(L[s[1]])).map(s => `<a href="${L[s[1]]}" target="_blank" rel="noopener" aria-label="${s[0]}">${ico(s[1], 18)}<span>${s[0]}</span></a>`).join("")}</div></div>
-  <div class="fb"><p>© 2026 Hawwel · <a href="${L.github}" target="_blank" rel="noopener">${C.footer.oss}</a></p>
+  <div class="fb"><p>© 2026 Hawwel · <a href="${L.github}" target="_blank" rel="noopener">${C.footer.oss}</a> · ${AR ? `<a href="/?lang=en" hreflang="en" lang="en">English</a>` : `<a href="/?lang=ar" hreflang="ar" lang="ar">العربية</a>`}</p>
   <p>${C.footer.by} ${has(L.dev) ? `<a href="${L.dev}" target="_blank" rel="noopener">${C.footer.dev}</a>` : `<b>${C.footer.dev}</b>`}</p></div></div>`;
 
 // ---------- ظهور ناعم + العدّادات ----------

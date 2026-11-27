@@ -27,7 +27,7 @@ const SHARED = {
 const TEXT = {
 /* =========================== العربي =========================== */
 ar: {
-  meta: { title: "حوّل | Hawwel: صلّح الكلام اللي اتكتب بلغة الكيبورد الغلط", desc: "حوّل برنامج مجاني ومفتوح المصدر بيصلّح الكلام اللي اتكتب بلغة الكيبورد الغلط بين العربية والإنجليزية بضغطة واحدة. لماك وويندوز ولينكس." },
+  meta: { title: "حوّل Hawwel | صلّح الكتابة بلغة الكيبورد الغلط بين العربي والإنجليزي", desc: "حوّل برنامج مجاني بيصلّح الكلام اللي اتكتب بلغة الكيبورد الغلط، من إنجليزي لعربي ومن عربي لإنجليزي، بضغطة واحدة. لماك وويندوز ولينكس ومن غير إنترنت." },
   dateLocale: "ar-EG-u-nu-latn",
   labels: { mac: "حمّل لماك", win: "حمّل لويندوز", linux: "حمّل للينكس" },
   nav: [["المشكلة", "#problem"], ["شكل البرنامج", "#app"], ["المميزات", "#features"], ["التحميل", "#download"], ["التثبيت", "#install"], ["الأسئلة", "#faq"]],
@@ -168,7 +168,7 @@ ar: {
 
 /* =========================== English =========================== */
 en: {
-  meta: { title: "Hawwel | حوّل: Fix text typed in the wrong keyboard layout", desc: "Hawwel is a free, open-source app that fixes text typed in the wrong keyboard layout between Arabic and English with one shortcut. For Mac, Windows and Linux." },
+  meta: { title: "Hawwel | Fix text typed in the wrong keyboard layout (Arabic ↔ English)", desc: "Hawwel is a free, open-source app that fixes text typed in the wrong keyboard layout, converting Arabic ↔ English with one shortcut. For Mac, Windows and Linux. Works offline." },
   dateLocale: "en-US",
   labels: { mac: "Download for Mac", win: "Download for Windows", linux: "Download for Linux" },
   nav: [["The problem", "#problem"], ["The app", "#app"], ["Features", "#features"], ["Download", "#download"], ["Install", "#install"], ["FAQ", "#faq"]],
