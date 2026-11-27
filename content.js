@@ -107,7 +107,7 @@ ar: {
   ],
   appsAll: "+ أي برنامج تاني",
   try: {
-    title: "جرّبه بنفسك",
+    title: "جرّبه بنفسك", page: ["افتح المحوّل في صفحة لوحده", "/convert/"],
     sub: "اكتب بالعربي فيتحوّل للإنجليزي، أو بالإنجليزي فيتحوّل للعربي. (تجربة مبسّطة على كيبورد Arabic PC)",
     ph: "اكتب هنا… مثلاً: lvpfh", other: "اللغة دي مش متاحة", mixed: "اكتب بلغة واحدة بس", copy: "انسخ", copied: "اتنسخ ✓"
   },
@@ -163,7 +163,9 @@ ar: {
   ],
   faqMore: "لقيت مشكلة أو عندك اقتراح؟", faqIssue: "افتح Issue على GitHub",
   cta: { title: "ضغطة واحدة.<br><span class='blue'>والكلام يرجع صح.</span>", text: "حمّل حوّل دلوقتي، مجاناً." },
-  footer: { tag: "ضغطة واحدة. والكلام يرجع صح.", oss: "مفتوح المصدر · MIT", by: "developed by", dev: "Ashraf Abdulmonem" }
+  footer: { tag: "ضغطة واحدة. والكلام يرجع صح.", oss: "مفتوح المصدر · MIT", by: "developed by", dev: "Ashraf Abdulmonem",
+    pagesLabel: "صفحات تانية",
+    pages: [["تحويل الكتابة أونلاين", "/convert/"], ["حوّل لماك", "/mac/"], ["حوّل لويندوز", "/windows/"], ["حوّل للينكس", "/linux/"], ["إزاي تغيّر لغة الكيبورد", "/keyboard-language/"]] }
 },
 
 /* =========================== English =========================== */
@@ -246,7 +248,7 @@ en: {
   ],
   appsAll: "+ any other app",
   try: {
-    title: "Try it yourself",
+    title: "Try it yourself", page: ["Open the converter on its own page", "/en/convert/"],
     sub: "Type in Arabic and it turns into English, or in English and it turns into Arabic. (Simplified demo on the Arabic PC layout)",
     ph: "Type here… e.g. lvpfh", other: "That language isn't supported", mixed: "Use one language only", copy: "Copy", copied: "Copied ✓"
   },
@@ -302,6 +304,8 @@ en: {
   ],
   faqMore: "Found a bug or have an idea?", faqIssue: "Open an issue on GitHub",
   cta: { title: "One shortcut.<br><span class='blue'>Text fixed.</span>", text: "Download Hawwel now, for free." },
-  footer: { tag: "One shortcut. Text fixed.", oss: "Open source · MIT", by: "developed by", dev: "Ashraf Abdulmonem" }
+  footer: { tag: "One shortcut. Text fixed.", oss: "Open source · MIT", by: "developed by", dev: "Ashraf Abdulmonem",
+    pagesLabel: "More pages",
+    pages: [["Online layout converter", "/en/convert/"], ["Hawwel for Mac", "/en/mac/"], ["Hawwel for Windows", "/en/windows/"], ["Hawwel for Linux", "/en/linux/"], ["How to switch keyboard language", "/en/keyboard-language/"]] }
 }
 };

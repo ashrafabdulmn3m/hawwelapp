@@ -4,14 +4,84 @@
     <loc>https://hawwelapp.vercel.app/</loc>
     <lastmod>2026-11-27</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://hawwelapp.vercel.app/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://hawwelapp.vercel.app/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hawwelapp.vercel.app/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://hawwelapp.vercel.app/"/>
   </url>
   <url>
-    <loc>https://hawwelapp.vercel.app/?lang=en</loc>
+    <loc>https://hawwelapp.vercel.app/en/</loc>
     <lastmod>2026-11-27</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://hawwelapp.vercel.app/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://hawwelapp.vercel.app/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hawwelapp.vercel.app/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://hawwelapp.vercel.app/"/>
+  </url>
+  <url>
+    <loc>https://hawwelapp.vercel.app/convert/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hawwelapp.vercel.app/convert/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hawwelapp.vercel.app/en/convert/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hawwelapp.vercel.app/convert/"/>
+  </url>
+  <url>
+    <loc>https://hawwelapp.vercel.app/en/convert/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hawwelapp.vercel.app/convert/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hawwelapp.vercel.app/en/convert/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hawwelapp.vercel.app/convert/"/>
+  </url>
+  <url>
+    <loc>https://hawwelapp.vercel.app/mac/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hawwelapp.vercel.app/mac/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hawwelapp.vercel.app/en/mac/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hawwelapp.vercel.app/mac/"/>
+  </url>
+  <url>
+    <loc>https://hawwelapp.vercel.app/en/mac/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hawwelapp.vercel.app/mac/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hawwelapp.vercel.app/en/mac/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hawwelapp.vercel.app/mac/"/>
+  </url>
+  <url>
+    <loc>https://hawwelapp.vercel.app/windows/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hawwelapp.vercel.app/windows/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hawwelapp.vercel.app/en/windows/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hawwelapp.vercel.app/windows/"/>
+  </url>
+  <url>
+    <loc>https://hawwelapp.vercel.app/en/windows/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hawwelapp.vercel.app/windows/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hawwelapp.vercel.app/en/windows/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hawwelapp.vercel.app/windows/"/>
+  </url>
+  <url>
+    <loc>https://hawwelapp.vercel.app/linux/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hawwelapp.vercel.app/linux/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hawwelapp.vercel.app/en/linux/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hawwelapp.vercel.app/linux/"/>
+  </url>
+  <url>
+    <loc>https://hawwelapp.vercel.app/en/linux/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hawwelapp.vercel.app/linux/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hawwelapp.vercel.app/en/linux/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hawwelapp.vercel.app/linux/"/>
+  </url>
+  <url>
+    <loc>https://hawwelapp.vercel.app/keyboard-language/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hawwelapp.vercel.app/keyboard-language/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hawwelapp.vercel.app/en/keyboard-language/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hawwelapp.vercel.app/keyboard-language/"/>
+  </url>
+  <url>
+    <loc>https://hawwelapp.vercel.app/en/keyboard-language/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hawwelapp.vercel.app/keyboard-language/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hawwelapp.vercel.app/en/keyboard-language/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hawwelapp.vercel.app/keyboard-language/"/>
   </url>
 </urlset>

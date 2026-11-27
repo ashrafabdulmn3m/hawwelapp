@@ -4,10 +4,16 @@
 
 Example: typing "lvpfh" with the English layout active when you meant Arabic becomes "مرحبا"; typing "اثممخ" with the Arabic layout active when you meant English becomes "hello".
 
-- Website (Arabic, default): https://hawwelapp.vercel.app/
-- Website (English): https://hawwelapp.vercel.app/?lang=en
+- Website (Arabic): https://hawwelapp.vercel.app/
+- Website (English): https://hawwelapp.vercel.app/en/
 - Source code (MIT license): https://github.com/ashrafabdulmn3m/Hawwel
 - Author: Ashraf Abdulmonem
+
+## Pages
+
+- [Online Arabic ⇄ English layout converter](https://hawwelapp.vercel.app/en/convert/): paste text typed in the wrong layout and get it fixed in the browser. Arabic version: https://hawwelapp.vercel.app/convert/
+- [Hawwel for Mac](https://hawwelapp.vercel.app/en/mac/), [for Windows](https://hawwelapp.vercel.app/en/windows/), [for Linux](https://hawwelapp.vercel.app/en/linux/): download and install steps per OS.
+- [How to switch keyboard language between Arabic and English](https://hawwelapp.vercel.app/en/keyboard-language/): shortcuts for Windows, Mac and Linux, and how to add the Arabic keyboard.
 
 ## Download
 

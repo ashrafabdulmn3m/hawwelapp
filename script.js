@@ -60,11 +60,9 @@ $("#navdl").innerHTML = `${ME ? osIco(ME, 15) : li("download", 16)} <span>${U.do
 const lb = $("#lang");
 lb.textContent = U.lang; lb.setAttribute("aria-label", U.langAria); lb.lang = AR ? "en" : "ar";
 lb.onclick = () => {
-  const next = AR ? "en" : "ar", u = new URL(location.href);
+  const next = AR ? "en" : "ar", onA = $("#nav a.on");
   try { localStorage.setItem("lang", next); } catch (e) {}
-  u.searchParams.set("lang", next);
-  const onA = $("#nav a.on"); u.hash = onA ? onA.getAttribute("href") : ""; // يفضل في نفس القسم
-  location.href = u.href;
+  location.href = (AR ? "/en/" : "/") + location.search.replace(/[?&]lang=\w+/, "") + (onA ? onA.getAttribute("href") : ""); // يفضل في نفس القسم
 };
 $(".skip").textContent = U.skip;
 $(".brand").setAttribute("aria-label", U.home);
@@ -82,22 +80,15 @@ C.nav.forEach(n => { const s = $(n[1]); if (s) navIO.observe(s); });
 
 $("#glyphs").innerHTML = [..."حhمlكج;ضqشaع"].map((g, i) => `<span style="top:${(i * 37) % 90}%;${i % 2 ? "left" : "right"}:${(i * 13) % 40}%;animation-delay:-${i * 1.7}s">${g}</span>`).join("");
 
-// ---------- المحوّل (Arabic PC مبسّط) ----------
-const en = "qwertyuiopasdfghjkl;'zxcvbnm,./`[]";
-const ar = "ضصثقفغعهخحشسيبلاتنمكطئءؤر|ىةوزظذجد"; // "|" مكان زرار b (لا)
-const E2A = {}, A2E = {};
-[...en].forEach((c, i) => { E2A[c] = ar[i]; A2E[ar[i]] = c; });
-E2A.b = "لا"; delete A2E["|"];
-E2A["?"] = "؟"; A2E["؟"] = "?"; A2E["،"] = ","; A2E["؛"] = ";";
+// ---------- المحوّل (الكود في convert.js) ----------
 function convert(t) {
-  const hasAr = /[؀-ۿ]/.test(t), hasLat = /[A-Za-z]/.test(t);
-  if (/[^؀-ۿA-Za-z\P{L}]/u.test(t)) return [C.try.other, true];
-  if (hasAr && hasLat) return [C.try.mixed, true];
-  if (hasAr) return [t.replace(/لا/g, "b").replace(/./gu, c => A2E[c] ?? c), false];
-  if (hasLat) return [t.toLowerCase().replace(/./gu, c => E2A[c] ?? c), false];
-  return [t || "—", !t];
+  const r = Hawwel.convert(t);
+  if (r.status === "other") return [C.try.other, true];
+  if (r.status === "mixed") return [C.try.mixed, true];
+  if (r.status === "empty") return [t || "—", !t];
+  return [r.text, false];
 }
-const isAr = t => /[؀-ۿ]/.test(t);
+const isAr = Hawwel.isAr;
 
 // ---------- أزرار التحميل الذكية ----------
 const dlBtn = (os, cls = "") => `<a class="btn ${cls}" data-dl="${os}" href="${D[os].url}">${osIco(os, cls.includes("big") ? 22 : 18)} ${D[os].label}</a>`;
@@ -193,7 +184,7 @@ const screens = {
   gear: `<header><h4>${M.gearH}</h4><p>${M.gearP}</p></header>
     <div class="pc list sets">${tog(M.login, true)}${tog(ME === "win" ? M.tray : M.menubar, true)}${ME === "linux" ? "" : tog(M.switchKb, true)}${tog(M.sound, false)}${tog(M.updates, true, M.updatesSub)}</div>
     <div class="pc list">${seg(M.langL, [["ar", "العربية"], ["en", "English"]], AR ? 0 : 1)}${seg(M.themeL, [["light", M.light], ["dark", M.dark], ["auto", M.auto]], 2, 'id="mTheme"')}</div>`,
-  info: `<div class="about"><img src="assets/app-icon.png" alt="" width="84" height="84"><h4>${AR ? "حوّل <span>| Hawwel</span>" : "Hawwel <span>| حوّل</span>"}</h4><p class="v" data-ver="${ME || "mac"}">v${D[ME || "mac"].ver}</p><p>${M.tag}</p>
+  info: `<div class="about"><img src="/assets/app-icon.png" alt="" width="84" height="84"><h4>${AR ? "حوّل <span>| Hawwel</span>" : "Hawwel <span>| حوّل</span>"}</h4><p class="v" data-ver="${ME || "mac"}">v${D[ME || "mac"].ver}</p><p>${M.tag}</p>
     <div class="tags">${M.tags.map(x => `<span>${x}</span>`).join("")}</div>
     <div class="ab"><a class="mbtn" href="${L.github}" target="_blank" rel="noopener">${ico("github", 14)} GitHub</a><a class="mbtn o" href="${L.issues}" target="_blank" rel="noopener">${M.feedback}</a></div><small>© 2026 Ashraf Abdulmonem</small></div>`
 };
@@ -202,7 +193,7 @@ $("#app").innerHTML = `<div class="center">${rv(`<span class="eyebrow">${U.eyebr
     <div class="win" id="win" data-wt="auto">
       <div class="tbar" dir="ltr">${winCtl}<span class="wt">${M.name}</span></div>
       <div class="wbody">
-        <aside class="side"><div class="me"><img src="assets/app-icon.png" alt="" width="36" height="36"><div><b>${M.name}</b><small data-ver="${ME || "mac"}">v${D[ME || "mac"].ver}</small></div></div>
+        <aside class="side"><div class="me"><img src="/assets/app-icon.png" alt="" width="36" height="36"><div><b>${M.name}</b><small data-ver="${ME || "mac"}">v${D[ME || "mac"].ver}</small></div></div>
           <div role="tablist" aria-label="${M.tablist}">${A.tabs.map((t, i) => `<button role="tab" id="t-${t[0]}" aria-controls="screen" aria-selected="${!i}" data-t="${t[0]}">${li(t[0], 17)}<span>${t[1]}</span></button>`).join("")}</div>
           ${ME === "mac" || !ME ? `<span class="need"><i></i>${M.need}</span>` : `<span class="need ok"><i></i>${M.running}</span>`}</aside>
         <div class="screen" id="screen" role="tabpanel" tabindex="0"></div>
@@ -285,7 +276,8 @@ $("#features").innerHTML = `<div class="center">${rv(`<span class="eyebrow">${U.
 $("#try").innerHTML = rv(`<div class="try"><span class="eyebrow">${U.eyebrow.try}</span><h2>${C.try.title}</h2><p>${C.try.sub}</p>
   <div class="tbox"><textarea id="inp" placeholder="${C.try.ph}" dir="auto" aria-label="${U.tryAria}"></textarea>
   <div class="arrow" aria-hidden="true">${li("swap", 20)}</div>
-  <div class="outw"><div class="out warn" id="out" aria-live="polite">—</div><button class="icon cp" id="cp" aria-label="${C.try.copy}" hidden>${li("copy", 17)}</button></div></div></div>`);
+  <div class="outw"><div class="out warn" id="out" aria-live="polite">—</div><button class="icon cp" id="cp" aria-label="${C.try.copy}" hidden>${li("copy", 17)}</button></div></div>
+  <p class="more"><a href="${C.try.page[1]}">${C.try.page[0]} ${li("arrow", 14)}</a></p></div>`);
 const inp = $("#inp"), out = $("#out"), cp = $("#cp");
 inp.addEventListener("input", () => {
   const [txt, warn] = convert(inp.value);
@@ -350,14 +342,18 @@ $("#faq").innerHTML = `<div class="faq"><div class="center">${rv(`<span class="e
 $$(".q>button").forEach(b => b.onclick = () => b.setAttribute("aria-expanded", b.parentNode.classList.toggle("o")));
 
 // ---------- الدعوة الأخيرة ----------
-$("#cta").innerHTML = rv(`<div class="band"><img src="assets/icon.svg" alt="" width="56" height="63"><h2>${C.cta.title}</h2><p>${C.cta.text}</p>${smartDL()}</div>`);
+$("#cta").innerHTML = rv(`<div class="band"><img src="/assets/icon.svg" alt="" width="56" height="63"><h2>${C.cta.title}</h2><p>${C.cta.text}</p>${smartDL()}</div>`);
 
 // ---------- الفوتر ----------
 $("#foot").innerHTML = `<div class="wrap">
-  <div class="ft"><div><img class="logo l" src="assets/logo-blue.svg" alt="${U.logoAlt}" width="88" height="44"><img class="logo d" src="assets/logo-white.svg" alt="" width="88" height="44"><p>${C.footer.tag}</p></div>
+  <div class="ft"><div><img class="logo l" src="/assets/logo-blue.svg" alt="${U.logoAlt}" width="88" height="44"><img class="logo d" src="/assets/logo-white.svg" alt="" width="88" height="44"><p>${C.footer.tag}</p></div>
   <div class="soc">${C.social.filter(s => has(L[s[1]])).map(s => `<a href="${L[s[1]]}" target="_blank" rel="noopener" aria-label="${s[0]}">${ico(s[1], 18)}<span>${s[0]}</span></a>`).join("")}</div></div>
-  <div class="fb"><p>© 2026 Hawwel · <a href="${L.github}" target="_blank" rel="noopener">${C.footer.oss}</a> · ${AR ? `<a href="/?lang=en" hreflang="en" lang="en">English</a>` : `<a href="/?lang=ar" hreflang="ar" lang="ar">العربية</a>`}</p>
+  <div class="fl" role="navigation" aria-label="${C.footer.pagesLabel}">${C.footer.pages.map(p => `<a href="${p[1]}">${p[0]}</a>`).join("")}</div>
+  <div class="fb"><p>© 2026 Hawwel · <a href="${L.github}" target="_blank" rel="noopener">${C.footer.oss}</a> · ${AR ? `<a href="/en/" hreflang="en" lang="en" data-setlang="en">English</a>` : `<a href="/" hreflang="ar" lang="ar" data-setlang="ar">العربية</a>`}</p>
   <p>${C.footer.by} ${has(L.dev) ? `<a href="${L.dev}" target="_blank" rel="noopener">${C.footer.dev}</a>` : `<b>${C.footer.dev}</b>`}</p></div></div>`;
+
+// اختيار اللغة من لينك الفوتر بيتحفظ عشان الصفحة متحوّلش تاني
+$$("[data-setlang]").forEach(a => a.addEventListener("click", () => { try { localStorage.setItem("lang", a.dataset.setlang); } catch (e) {} }));
 
 // ---------- ظهور ناعم + العدّادات ----------
 const io = new IntersectionObserver(es => es.forEach(e => {

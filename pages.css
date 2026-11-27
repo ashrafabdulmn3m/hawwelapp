@@ -1,0 +1,66 @@
+/* ===== الصفحات الفرعية (المحوّل، صفحات الأنظمة، الدليل) ===== */
+
+a.lang{display:inline-flex;align-items:center;font-size:14px;font-weight:600}
+.doc{max-width:880px;padding-block:22px 90px}
+.crumbs{display:flex;flex-wrap:wrap;gap:6px;font-size:13px;color:var(--m)}
+.crumbs a{color:var(--a)}.crumbs a:hover{text-decoration:underline}
+.phd{text-align:center;padding:44px 0 6px}
+.phd h1{font-size:clamp(30px,5.2vw,50px);text-wrap:balance}
+.lead{font-size:clamp(17px,2vw,19px);max-width:660px;margin:16px auto 0;text-wrap:pretty}
+.doc>section{margin-top:64px}
+.doc h2{font-size:clamp(23px,3vw,31px);text-wrap:balance}
+.doc h3{margin-top:22px}
+.prose p{margin-top:10px}
+.prose p a,.prose li a,.lnkx{color:var(--a);font-weight:500}.prose p a:hover,.prose li a:hover{text-decoration:underline}
+.dots{list-style:none;display:grid;gap:10px;margin-top:16px}
+.dots li{position:relative;padding-inline-start:30px;color:var(--m)}
+.dots li b{color:var(--t)}
+.dots li::before{content:"";position:absolute;inset-inline-start:6px;top:.75em;width:8px;height:8px;border-radius:50%;background:var(--a)}
+.kb kbd,kbd.k{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;padding:0 9px;border-radius:8px;border:1px solid var(--b);background:var(--s);box-shadow:0 2px 0 var(--b);font-family:var(--mono);font-size:14px;color:var(--t);font-weight:500}
+.ltr{unicode-bidi:isolate;direction:ltr}
+
+/* المحوّل */
+.doc .try{margin-top:34px;max-width:none}
+.tbox .out:empty::before{content:attr(data-empty);color:var(--m);font-size:16px}
+.tacts{display:flex;justify-content:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+
+/* جدول */
+.tbl{margin-top:18px;border:1px solid var(--b);border-radius:14px;overflow-x:auto;background:var(--s)}
+.tbl .kb{flex-wrap:wrap;justify-content:flex-start;gap:4px}
+.tbl table{width:100%;border-collapse:collapse;font-size:16px}
+.tbl th,.tbl td{padding:12px 18px;text-align:start;border-bottom:1px solid var(--b)}
+.tbl tr:last-child td{border-bottom:0}
+.tbl th{background:var(--s2);font-size:14px;color:var(--m);font-weight:600}
+.tbl td{color:var(--t)}
+.tbl td.m{font-family:var(--mono)}
+
+/* كارت التحميل */
+.dlc{display:flex;flex-direction:column;align-items:center;gap:10px;margin:34px auto 0;max-width:460px;padding:30px 24px;border-radius:20px;background:var(--s);border:2px solid var(--a);box-shadow:0 24px 50px -24px var(--a);text-align:center}
+.dlc .btn{width:100%}
+.dlc small{color:var(--m);font-size:13px}
+.dlc .pi{margin:0}
+
+/* خطوات */
+.doc .isteps{margin-top:22px}
+.doc .inotes{margin-top:8px}
+.note{margin-top:14px;padding:14px 18px;border-radius:12px;background:var(--orSoft);color:var(--orT);font-size:15px}
+
+/* أسئلة */
+.faqd{margin-top:18px}
+.faqd details{background:var(--s);border:1px solid var(--b);border-radius:14px;margin-top:12px;transition:border-color .2s}
+.faqd details[open],.faqd details:hover{border-color:var(--a)}
+.faqd summary{cursor:pointer;list-style:none;padding:16px 22px;font-weight:600;display:flex;justify-content:space-between;gap:16px;align-items:center}
+.faqd summary::-webkit-details-marker{display:none}
+.faqd summary::after{content:"+";font-size:24px;line-height:1;color:var(--a);transition:transform .3s var(--ease)}
+.faqd details[open] summary::after{transform:rotate(135deg)}
+.faqd details p{padding:0 22px 18px}
+
+/* لينكات ذات صلة */
+.rel{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:18px}
+.rel a{display:flex;flex-direction:column;gap:4px;padding:18px 20px;border-radius:14px;background:var(--s);border:1px solid var(--b);transition:transform .25s var(--ease),border-color .2s}
+.rel a:hover{transform:translateY(-3px);border-color:var(--a)}
+.rel b{color:var(--t)}.rel span{font-size:14px;color:var(--m);line-height:1.6}
+
+.doc .band{margin-top:70px}
+.band .acts{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:24px}
+@media(max-width:640px){.tbl th,.tbl td{padding:10px 12px;font-size:15px}.phd{padding-top:30px}}

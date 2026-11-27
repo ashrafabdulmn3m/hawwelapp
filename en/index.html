@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hawwel | Fix text typed in the wrong keyboard layout (Arabic ↔ English)</title>
+<meta name="description" content="Hawwel is a free, open-source app that fixes text typed in the wrong keyboard layout, converting Arabic ↔ English with one shortcut. For Mac, Windows and Linux. Works offline.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="Ashraf Abdulmonem">
+<meta name="google-site-verification" content="YmKvpTZ5JT2xAfm_8Eef8WOzkR33GtgMYgAgWF-zS8U">
+<meta name="theme-color" content="#1E87E4">
+<link rel="canonical" href="https://hawwelapp.vercel.app/en/">
+<link rel="alternate" hreflang="ar" href="https://hawwelapp.vercel.app/">
+<link rel="alternate" hreflang="en" href="https://hawwelapp.vercel.app/en/">
+<link rel="alternate" hreflang="x-default" href="https://hawwelapp.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="حوّل Hawwel">
+<meta property="og:url" content="https://hawwelapp.vercel.app/en/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_EG">
+<meta property="og:title" content="Hawwel | Fix text typed in the wrong keyboard layout">
+<meta property="og:description" content="One shortcut and your Arabic/English text is fixed. Free and open source for Mac, Windows and Linux.">
+<meta property="og:image" content="https://hawwelapp.vercel.app/assets/og.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Hawwel: convert text between Arabic and English with one shortcut">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hawwel | Fix text typed in the wrong keyboard layout">
+<meta name="twitter:description" content="One shortcut and your Arabic/English text is fixed. Free for Mac, Windows and Linux.">
+<meta name="twitter:image" content="https://hawwelapp.vercel.app/assets/og.jpg">
+<link rel="icon" type="image/svg+xml" href="/assets/icon.svg">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"></noscript>
+<link rel="stylesheet" href="/styles.css">
+<script>
+(function(){var d=document.documentElement,t,s,P=new URLSearchParams(location.search),q=P.get("lang"),f=d.getAttribute("data-lang");
+try{t=localStorage.getItem("theme");s=localStorage.getItem("lang")}catch(e){}
+d.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+// اللغة: العربي على / والإنجليزي على /en/. الصفحة العربي بتحوّل على /en/ لو آخر اختيار إنجليزي أو المتصفح مفيهوش عربي.
+if(!f){P.delete("lang");var go=function(){location.replace("/en/"+(P+""?"?"+P:"")+location.hash)};
+if(q==="en"){try{localStorage.setItem("lang","en")}catch(e){}go();return}
+if(q==="ar"){try{localStorage.setItem("lang","ar")}catch(e){}}
+else if(!/bot|crawl|spider|slurp|Google-InspectionTool|facebookexternalhit|lighthouse/i.test(navigator.userAgent)&&(s==="en"||(s!=="ar"&&!(navigator.languages||[navigator.language||""]).some(function(x){return /^ar/i.test(x)})))){go();return}}
+d.lang=f||"ar";d.dir=d.lang==="ar"?"rtl":"ltr";})();
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://hawwelapp.vercel.app/#site","url":"https://hawwelapp.vercel.app/","name":"حوّل Hawwel","alternateName":["Hawwel","حول"],"inLanguage":["ar","en"]},{"@type":"Person","@id":"https://hawwelapp.vercel.app/#author","name":"Ashraf Abdulmonem"},{"@type":"SoftwareApplication","@id":"https://hawwelapp.vercel.app/#app","name":"حوّل Hawwel","alternateName":"Hawwel","url":"https://hawwelapp.vercel.app/en/","description":"Hawwel is a free, open-source app that fixes text typed in the wrong keyboard layout, converting Arabic ↔ English with one shortcut. For Mac, Windows and Linux. Works offline.","applicationCategory":"UtilitiesApplication","operatingSystem":"macOS 14+, Windows 10/11, Linux","softwareVersion":"2.0.2","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"downloadUrl":"https://github.com/ashrafabdulmn3m/Hawwel/releases","image":"https://hawwelapp.vercel.app/assets/icon-512.png","screenshot":"https://hawwelapp.vercel.app/assets/og.jpg","author":{"@id":"https://hawwelapp.vercel.app/#author"},"inLanguage":["ar","en"],"sameAs":["https://github.com/ashrafabdulmn3m/Hawwel","https://www.facebook.com/profile.php?id=61596597707274","https://www.instagram.com/hawwelapp_/","https://www.youtube.com/@HawwelApp"]},{"@type":"FAQPage","@id":"https://hawwelapp.vercel.app/en/#faq","inLanguage":"en","mainEntity":[{"@type":"Question","name":"What is Hawwel?","acceptedAnswer":{"@type":"Answer","text":"A small app that converts text typed in the wrong keyboard layout between Arabic and English. Select it, press the shortcut, done."}},{"@type":"Question","name":"Is it free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Completely free and open source under the MIT license, on Mac, Windows and Linux. No catch."}},{"@type":"Question","name":"Does it collect my data?","acceptedAnswer":{"@type":"Answer","text":"No. It works offline and your text is never saved. Stats stay on your computer. The only network use is the update check, which you can turn off in Settings."}},{"@type":"Question","name":"Why does macOS ask for Accessibility permission?","acceptedAnswer":{"@type":"Answer","text":"To copy the selected text and paste the converted text in its place, Hawwel sends the same keystrokes you would (⌘C and ⌘V). Your clipboard is restored right after."}},{"@type":"Question","name":"Why does my computer warn me when installing?","acceptedAnswer":{"@type":"Answer","text":"Because the app isn't code-signed by Apple or Microsoft yet. All the code is open on GitHub for you to review. See the install steps above."}},{"@type":"Question","name":"It doesn't work in Terminal or some app?","acceptedAnswer":{"@type":"Answer","text":"On Windows, Hawwel doesn't work inside apps running as Administrator, or in Terminal / CMD / PowerShell, because Ctrl+C there stops the running program instead of copying."}},{"@type":"Question","name":"Can I change the shortcut?","acceptedAnswer":{"@type":"Answer","text":"Yes, from the Shortcuts tab in the Hawwel window. On Linux (other than GNOME) you add it in your keyboard settings."}},{"@type":"Question","name":"Will more languages be added?","acceptedAnswer":{"@type":"Answer","text":"Yes, new languages and big updates are coming soon."}}]}]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="wrap row">
+  <a href="#top" class="brand" aria-label="حوّل، الصفحة الرئيسية"><img class="logo l" src="/assets/logo-blue.svg" alt="حوّل Hawwel" width="96" height="48"><img class="logo d" src="/assets/logo-white.svg" alt="" width="96" height="48"></a>
+  <nav id="nav" aria-label="القائمة الرئيسية"></nav>
+  <div class="tools">
+    <a class="btn sm" href="#download" id="navdl"></a>
+    <button id="lang" class="lang"></button>
+    <button id="theme" class="icon" aria-label="تبديل الوضع الليلي"></button>
+    <button id="menu" class="icon only-m" aria-label="القائمة" aria-expanded="false" aria-controls="nav"></button>
+  </div>
+</div></header>
+<div class="glyphs" id="glyphs" aria-hidden="true"></div>
+<main id="main">
+  <section class="hero wrap" id="top"><!--hero-->
+    <h1>Typed in the wrong layout?<br><span class='blue'>Fix it in one press.</span></h1><p class="sub">Select the text, press your shortcut, and Hawwel converts it between Arabic and English, right inside whatever app you're typing in.</p>
+    <p><a class="btn" href="https://github.com/ashrafabdulmn3m/Hawwel/releases">Download Hawwel free for Mac, Windows & Linux</a></p>
+  <!--/hero--></section>
+  <section class="wrap stats" id="stats" aria-label="أرقام"></section>
+  <section class="wrap" id="problem"></section>
+  <section class="wrap" id="how"></section>
+  <section class="wrap" id="app"></section>
+  <section class="wrap" id="features"></section>
+  <section class="wrap" id="try"></section>
+  <section class="wrap" id="video" hidden></section>
+  <section class="wrap" id="download"></section>
+  <section class="wrap" id="install"></section>
+  <section class="wrap" id="faq"></section>
+  <section class="wrap" id="cta"></section>
+</main>
+<footer id="foot"></footer>
+<script src="/icons.js" defer></script>
+<script src="/convert.js" defer></script>
+<script src="/content.js" defer></script>
+<script src="/script.js" defer></script>
+</body>
+</html>
