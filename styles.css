@@ -426,3 +426,6 @@ footer{border-top:1px solid var(--b);padding:44px 0 30px;font-size:14px;color:va
 .fl a{color:var(--m);transition:color .2s}.fl a:hover{color:var(--a)}
 
 [hidden]{display:none!important}
+
+/* لحد ما الـJS يبني الأقسام (شوف head في index.html) */
+.pre main>section:not(#top),.pre #foot,.pre .glyphs{display:none}

@@ -43,6 +43,8 @@
 (function(){var d=document.documentElement,t,s,P=new URLSearchParams(location.search),q=P.get("lang"),f=d.getAttribute("data-lang");
 try{t=localStorage.getItem("theme");s=localStorage.getItem("lang")}catch(e){}
 d.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+// الأقسام بتتبني بالـJS: بنخفيها لحد ما تتبني عشان الصفحة متتنططش (CLS)
+d.classList.add("pre");addEventListener("DOMContentLoaded",function(){d.classList.remove("pre")});
 // اللغة: العربي على / والإنجليزي على /en/. الصفحة العربي بتحوّل على /en/ لو آخر اختيار إنجليزي أو المتصفح مفيهوش عربي.
 if(!f){P.delete("lang");var go=function(){location.replace("/en/"+(P+""?"?"+P:"")+location.hash)};
 if(q==="en"){try{localStorage.setItem("lang","en")}catch(e){}go();return}

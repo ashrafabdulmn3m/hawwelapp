@@ -355,6 +355,9 @@ $("#foot").innerHTML = `<div class="wrap">
 // اختيار اللغة من لينك الفوتر بيتحفظ عشان الصفحة متحوّلش تاني
 $$("[data-setlang]").forEach(a => a.addEventListener("click", () => { try { localStorage.setItem("lang", a.dataset.setlang); } catch (e) {} }));
 
+// كل الأقسام اتبنت: نظهرها مرة واحدة
+document.documentElement.classList.remove("pre");
+
 // ---------- ظهور ناعم + العدّادات ----------
 const io = new IntersectionObserver(es => es.forEach(e => {
   if (!e.isIntersecting) return;
