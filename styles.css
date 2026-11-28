@@ -432,3 +432,6 @@ footer{border-top:1px solid var(--b);padding:44px 0 30px;font-size:14px;color:va
 
 /* تباين كافي للنصوص الصغيرة الزرقا في الوضع الفاتح (WCAG 4.5:1). الداكن تمام زي ما هو */
 :root:not([data-theme=dark]) :is(.eyebrow,.lnk,.lnkx,.crumbs a,.prose a,.more a,.fb a,.allrel a){color:var(--ah)}
+:root:not([data-theme=dark]) .btn.sm:not(.o){background:var(--ah);border-color:var(--ah)}
+:root:not([data-theme=dark]) .btn.sm:not(.o):hover{background:#12599E;border-color:#12599E}
+:root:not([data-theme=dark]) .btn.o{color:var(--ah)}
