@@ -233,10 +233,7 @@ function page({ lang, slug, title, desc, eyebrow, h1, lead, body, ld = [] }) {
 <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="${FONTS}" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="${FONTS}"></noscript>
+${fontPreload(lang)}
 <link rel="stylesheet" href="/styles.css">
 <link rel="stylesheet" href="/pages.css">
 <script>(function(){var d=document.documentElement,t;try{t=localStorage.getItem("theme")}catch(e){}d.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})();</script>
@@ -345,7 +342,9 @@ ${s.keys.map(([k, t]) => `      <tr><td>${kbd(k)}</td><td>${t}</td></tr>`).join(
 }
 
 // ---------- الصفحة الرئيسية (JSON-LD للعربي + نسخة /en/) ----------
-const FONTS = "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap";
+// الخطوط متخزنة في /fonts و @font-face في أول styles.css. بنعمل preload للي بيظهر أول الصفحة بس.
+const PRELOAD = { ar: ["plex-arabic-400-arabic", "plex-arabic-600-arabic", "plex-arabic-700-arabic", "plex-arabic-400-latin"], en: ["plex-sans-latin", "plex-arabic-600-arabic"] };
+const fontPreload = lang => PRELOAD[lang].map(n => `<link rel="preload" as="font" type="font/woff2" href="/fonts/${n}.woff2" crossorigin>`).join("\n");
 function homeLd(lang) {
   const C = TEXT[lang], home = abs(lang, "");
   return { "@context": "https://schema.org", "@graph": [
@@ -377,7 +376,8 @@ function buildHome() {
     .replace(/<title>[^<]*<\/title>/, `<title>${esc(E.meta.title)}</title>`)
     .replace(ldRe, `<script type="application/ld+json">\n${JSON.stringify(homeLd("en"))}\n</script>`).replace(heroRe, heroHtml("en"))
     .replace('<link rel="canonical" href="https://hawwelapp.vercel.app/">', `<link rel="canonical" href="${SITE}/en/">`)
-    .replace(">انتقل للمحتوى<", ">Skip to content<");
+    .replace(">انتقل للمحتوى<", ">Skip to content<")
+    .replace(/<!--fonts-->[\s\S]*?<!--\/fonts-->/, `<!--fonts-->\n${fontPreload("en")}\n<!--/fonts-->`);
   en = setMeta(en, 'name="description"', E.meta.desc);
   en = setMeta(en, 'property="og:url"', SITE + "/en/");
   en = setMeta(en, 'property="og:locale"', "en_US");
