@@ -1,0 +1,41 @@
+# بعد كل push على main: يستنى Vercel ينشر، وبعدين يبلّغ Bing بالصفحات اللي اتغيرت عن طريق IndexNow
+name: IndexNow
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      all:
+        description: "ابعت كل الصفحات"
+        type: boolean
+        default: false
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: استنى نشر Vercel
+        run: |
+          # بيستنى لحد ما آخر نسخة من sitemap.xml تبقى منشورة (لحد 10 دقايق)
+          for i in $(seq 1 40); do
+            if curl -fsS "https://hawwelapp.vercel.app/sitemap.xml?nocache=$GITHUB_SHA" | cmp -s - sitemap.xml \
+               && curl -fsS -o /dev/null "https://hawwelapp.vercel.app/3f5e22b7f722149924be2ba4ecf2c0cd.txt"; then
+              echo "الموقع اتنشر"; sleep 20; exit 0
+            fi
+            sleep 15
+          done
+          echo "Vercel اتأخر، هكمّل على أي حال"
+
+      - name: بلّغ IndexNow
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: node tools/indexnow.js ${{ inputs.all && '--all' || '' }}
