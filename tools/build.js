@@ -343,7 +343,7 @@ ${s.keys.map(([k, t]) => `      <tr><td>${kbd(k)}</td><td>${t}</td></tr>`).join(
 
 // ---------- الصفحة الرئيسية (JSON-LD للعربي + نسخة /en/) ----------
 // الخطوط متخزنة في /fonts و @font-face في أول styles.css. بنعمل preload للي بيظهر أول الصفحة بس.
-const PRELOAD = { ar: ["plex-arabic-400-arabic", "plex-arabic-600-arabic", "plex-arabic-700-arabic", "plex-arabic-400-latin"], en: ["plex-sans-latin", "plex-arabic-600-arabic"] };
+const PRELOAD = { ar: ["plex-arabic-400-arabic", "plex-arabic-400-latin", "plex-arabic-600-arabic", "plex-arabic-600-latin", "plex-arabic-700-arabic", "plex-arabic-700-latin"], en: ["plex-sans-latin", "plex-arabic-600-arabic", "plex-arabic-600-latin"] };
 const fontPreload = lang => PRELOAD[lang].map(n => `<link rel="preload" as="font" type="font/woff2" href="/fonts/${n}.woff2" crossorigin>`).join("\n");
 function homeLd(lang) {
   const C = TEXT[lang], home = abs(lang, "");
